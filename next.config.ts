@@ -78,7 +78,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The thank-you page used to have one URL per form; it is /thank-you now.
   async redirects() {
-    return [{ source: "/thank-you/:form(request|enquiry|application)", destination: "/thank-you", permanent: true }];
+    return [
+      // www → bare domain, keeping the path and query (the canonical URL has no www).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.joymaatarabamakripa.com" }],
+        destination: "https://joymaatarabamakripa.com/:path*",
+        permanent: true,
+      },
+      { source: "/thank-you/:form(request|enquiry|application)", destination: "/thank-you", permanent: true },
+    ];
   },
   // Image optimizer is off: its resized AVIF/WebP output looked blurred.
   // Every image (public/ and the CMS media host) is served exactly as
